@@ -30,10 +30,18 @@ const EditSiswa = () => {
     const getSiswaById = async () => {
       try {
         const response = await axios.get(`http://localhost:8000/siswa/${id}`)
-        setNama(response.data.nama)
-        setAlamat(response.data.alamat)
-        setTanggal(response.data.tanggal_lahir) // sesuaikan dengan backend
-        setJurusan(response.data.jurusan)
+        const data = response.data
+
+        setNama(data.nama)
+        setAlamat(data.alamat)
+        setJurusan(data.jurusan)
+
+        // ✅ Pastikan format tanggal cocok untuk input type="date"
+        if (data.tanggal_lahir) {
+          const dateObj = new Date(data.tanggal_lahir)
+          const formatted = dateObj.toISOString().split('T')[0] // hasil: YYYY-MM-DD
+          setTanggal(formatted)
+        }
       } catch (error) {
         console.error(error)
         alert('Gagal mengambil data siswa')

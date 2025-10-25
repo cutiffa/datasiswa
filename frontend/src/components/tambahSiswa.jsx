@@ -33,6 +33,7 @@ const TambahSiswa = () => {
         </h2>
 
         <form onSubmit={simpanSiswa} className="space-y-4">
+            {/* ini yaaaa */}
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-1">Nama</label>
             <input

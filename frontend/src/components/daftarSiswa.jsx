@@ -3,7 +3,7 @@ import axios from 'axios'
 import { Link } from 'react-router-dom'
 import useSWR, { useSWRConfig } from 'swr'
 
-// 🔹 Fungsi untuk format tanggal jadi dd/mm/yyyy
+//  Fungsi untuk format tanggal jadi dd/mm/yyyy
 function formatTanggal(dateString) {
   const date = new Date(dateString)
   const day = String(date.getDate()).padStart(2, '0')
@@ -58,6 +58,7 @@ const DaftarSiswa = () => {
           <thead className="bg-blue-500 text-white">
             <tr>
               <th className="py-2 px-4 text-left">No</th>
+              {/* ini yaaaa */}
               <th className="py-2 px-4 text-left">Nama</th>
               <th className="py-2 px-4 text-left">Alamat</th>
               <th className="py-2 px-4 text-left">Tanggal Lahir</th>
@@ -74,6 +75,7 @@ const DaftarSiswa = () => {
                   className="border-b hover:bg-gray-100 transition"
                 >
                   <td className="py-2 px-4">{index + 1}</td>
+                  {/* ini yaaaa */}
                   <td className="py-2 px-4">{siswa.nama}</td>
                   <td className="py-2 px-4">{siswa.alamat}</td>
                   <td className="py-2 px-4">{formatTanggal(siswa.tanggal_lahir)}</td>
